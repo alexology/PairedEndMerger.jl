@@ -1,0 +1,22 @@
+name = "PairedEndMerger"
+uuid = "2b39a457-79aa-4cd0-9af6-95ec3922e806"
+authors = ["Alex Laini"]
+version = "0.1.0-DEV"
+
+[deps]
+CodecZlib = "944b1d66-785c-5afd-91f1-9de20f533193"
+FASTX = "c2308a5c-f048-11e8-3e8a-31650f418d12"
+
+[compat]
+CodecZlib = "0.7"
+FASTX = "2"
+Random = "1"
+Test = "1"
+julia = "1.10"
+
+[extras]
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Random", "Test"]

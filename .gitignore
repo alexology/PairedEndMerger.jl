@@ -1,0 +1,8 @@
+/Manifest.toml
+/.tmp/
+/docs/build/
+/benchmark/results/
+/validation/results/
+*.cov
+*.mem
+*.log
