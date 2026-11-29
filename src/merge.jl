@@ -48,10 +48,12 @@ function merge_pair(sequence1::AbstractString, quality1::AbstractString,
     c.mismatches <= options.max_mismatches &&
         c.mismatches / c.overlap <= options.max_mismatch_rate ||
         return reject(:too_many_mismatches, c)
-    staggered = c.offset < 0 || c.offset + length(b) < length(a)
+    # R1's start and oriented R2's end anchor the physical insert. R1 may
+    # read through its right end even when R2 starts inside R1 (containment).
+    staggered = c.offset < 0
     staggered && !options.allow_stagger && return reject(:staggered, c)
-    first = staggered ? max(0, c.offset) : 0
-    last = staggered ? min(length(a), c.offset + length(b)) : c.offset + length(b)
+    first = 0
+    last = c.offset + length(b)
     seq = UInt8[]; qual = UInt8[]
     sizehint!(seq, last - first); sizehint!(qual, last - first)
     for coordinate in first:(last - 1)

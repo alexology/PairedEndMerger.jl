@@ -1,16 +1,16 @@
 # Implementation plan
 
-Status: **Native pair/file merger implemented; external validation pending.**
-Updated 2026-11-28. The user authorized continued development and a local Git
+Status: **Native pair/file merger implemented; initial external comparison complete.**
+Updated 2026-11-29. The user authorized continued development and a local Git
 commit; remote publication remains outside this request.
 
 | Milestone | Current evidence and remaining work |
 | --- | --- |
 | M0 | Complete: metadata, source structure, tests and documentation |
-| M1 | Native specification in `METHOD.md`; VSEARCH version selection and calibration pending |
+| M1 | Native specification in `METHOD.md`; VSEARCH 2.32.0 pinned; broad calibration pending |
 | M2 | Implemented with rational consensus oracle, independent offset oracle and known fragments |
 | M3 | FASTX/gzip streaming, IDs, accounting, staged outputs and handled-error rollback implemented |
-| M4 | Reproducible synthetic runner and unit controls; external oracle/real-data comparison pending |
+| M4 | Pinned synthetic/public DADA2 comparisons, explained consensus differences and containment regression; broad calibration pending |
 | M5 | Bounded parallel batches and ordering tests; profiling/memory/scaling benchmarks pending |
 | M6 | Documentation updated; CLI, CI, package quality tools and integration pending |
 
@@ -174,6 +174,6 @@ push, tag, release or registry submission remains a separately requested action.
 
 ## Recommended order
 
-Next: pin and run VSEARCH, expand synthetic calibration and validate a real
-paired-end dataset (M4), then profile memory/throughput (M5). Do not claim
+Next: expand synthetic calibration and compare more real paired-end datasets
+(M4), then profile memory/throughput (M5). Do not claim
 external compatibility or publish before the corresponding checks pass.

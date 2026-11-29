@@ -2,6 +2,11 @@
 
 ## 0.1.0-DEV
 
+- Fix containment clipping to preserve valid R1 prefixes and oriented R2
+  suffixes, using the inferred physical insert boundaries.
+- Add pinned VSEARCH 2.32.0 acquisition/comparison tools, synthetic edge cases
+  and a public 1,500-pair DADA2 fixture comparison. Document intentional
+  equal-quality consensus differences rather than claiming complete parity.
 - Implement exhaustive ungapped overlap search with quality-aware likelihood
   evidence, explicit ambiguous-overlap rejection and optional staggered clipping.
 - Add posterior base consensus, configurable output quality cap and explicit
@@ -14,5 +19,6 @@
   tests, compression/error/rollback tests and reproducible synthetic evaluation.
 - Document the native method and remaining external-validation/release work.
 
-Experimental defaults remain uncalibrated. VSEARCH parity, real-data validation,
-indel alignment, a CLI and release infrastructure are not implemented.
+Experimental defaults remain uncalibrated. Complete VSEARCH parity, broad
+real-data calibration, indel alignment, a CLI and release infrastructure remain
+outside the implemented scope.

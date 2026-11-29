@@ -9,9 +9,11 @@ ratio against unrelated uniform bases. `min_score_gap` is the required lead
 over the second candidate; exact ties are always rejected. `max_quality`
 caps computed overlap qualities, not original non-overlap qualities.
 
-`phred_offset` is 33 or 64. Staggered/contained pairs are rejected unless
-`allow_stagger`; when allowed only their intersection is retained. Defaults
-are provisional, not a VSEARCH preset. See `docs/METHOD.md`.
+`phred_offset` is 33 or 64. A reverse-read overhang left of R1 is rejected
+unless `allow_stagger`. Output spans R1's start through oriented R2's end;
+read-through beyond these insert boundaries is clipped, preserving valid
+single-read flanks in contained pairs. Defaults are provisional, not a VSEARCH
+preset. See `docs/METHOD.md`.
 """
 struct MergeOptions
     min_overlap::Int

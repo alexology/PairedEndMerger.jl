@@ -48,18 +48,31 @@ const FRAGMENT = "ACGTTGCAAGTCCTGATCGATGGCATACCTGAGTCAAGCGTACGATGTCAGCCTAGATCG"
     @test merge_pair("A"^40, "I"^40, "T"^30, "I"^30;
                      options=MergeOptions(min_score_gap=0, allow_stagger=true)).reason == :ambiguous
 
-    # Shorter reads fully inside the other read require explicit clipping permission.
+    # The insert spans R1's start to oriented R2's end, including single-read flanks.
     inner = a[8:37]
-    @test merge_pair(a, "I"^45, rc(inner), "I"^30).reason == :staggered
+    contained = merge_pair(a, "I"^45, rc(inner), "I"^30)
+    @test contained.merged
+    @test contained.sequence == a[1:37]
+    @test contained.quality == "I"^7 * "J"^30
     clipped = merge_pair(a, "I"^45, rc(inner), "I"^30;
                           options=MergeOptions(allow_stagger=true))
     @test clipped.merged
-    @test clipped.sequence == inner
+    @test clipped.sequence == a[1:37]
+    @test merge_pair(inner, "I"^30, rc(a), "I"^45).reason == :staggered
     negative = merge_pair(inner, "I"^30, rc(a), "I"^45;
                            options=MergeOptions(allow_stagger=true))
     @test negative.merged
     @test negative.offset == -7
-    @test negative.sequence == inner
+    @test negative.sequence == a[8:45]
+    @test negative.quality == "J"^30 * "I"^8
+
+    staggered_forward = FRAGMENT[11:55]
+    staggered_reverse = FRAGMENT[1:45]
+    @test merge_pair(staggered_forward, "I"^45, rc(staggered_reverse), "I"^45).reason == :staggered
+    both_overhangs = merge_pair(staggered_forward, "I"^45, rc(staggered_reverse), "I"^45;
+                                options=MergeOptions(allow_stagger=true))
+    @test both_overhangs.sequence == FRAGMENT[11:45]
+    @test length(both_overhangs.quality) == 35
 
     # Quality order of R2 reverses along with the sequence, including the overhang.
     q2 = "5"^15 * "I"^30

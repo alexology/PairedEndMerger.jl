@@ -18,8 +18,10 @@ Bounded batches support ordered parallel computation.
 
 Synthetic tests cover geometry, qualities, an independent overlap oracle,
 negative controls, file errors, output rollback and thread equivalence.
-Defaults are provisional: there is **no VSEARCH parity, real-data validation
-or calibrated false-merge guarantee** yet. Indel alignment is unsupported.
+Defaults are provisional. A pinned VSEARCH 2.32.0 comparison covers synthetic
+cases and 1,500 public paired reads: acceptance decisions agree, while an
+explicit equal-quality consensus policy differs. This establishes **neither
+complete VSEARCH parity nor a calibrated false-merge guarantee**. Indel alignment is unsupported.
 This merges raw reads; it does not denoise ASVs or concatenate disjoint reads.
 
 See [method and API contracts](docs/METHOD.md), [implementation plan](docs/PLAN.md)

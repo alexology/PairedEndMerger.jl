@@ -1,8 +1,8 @@
 # Native ungapped merging method
 
-Version 0.1.0-DEV, implemented 2026-11-28. This is an experimental native
+Version 0.1.0-DEV, updated 2026-11-29. This is an experimental native
 method, not a translation of VSEARCH and not a compatibility preset. Defaults
-have not been calibrated against real amplicon data. No upstream source code
+have not been calibrated for general amplicon use. No upstream source code
 has been copied. See [validation protocol](../validation/README.md).
 
 ## Input and geometry
@@ -19,11 +19,19 @@ oriented R2 occupy `[d,d+n2)`. Enumerate every integer offset with at least
 This is exhaustive ungapped search, quadratic in read length in the worst case.
 There is no prefilter and no indel alignment or universal indel detection.
 
-Normal geometry has `d >= 0` and `d+n2 >= n1`. Return its union, including
-unshared ends. A geometry violating either inequality is called staggered
-(including containment). Reject it unless `allow_stagger=true`, in which case
-return only the intersection. Do not fall back to another offset merely to
-satisfy the geometry or mismatch thresholds.
+The inferred physical insert spans `[0,d+n2)`: R1's sequencer start anchors
+the left end and R2's sequencer start anchors the right end. Preserve all bases
+inside those boundaries, including regions covered by only one read. Clip
+R1 beyond the right end and oriented R2 before the left end. In particular,
+an R2 contained inside R1 retains R1's valid prefix; an R1 contained inside
+oriented R2 retains R2's valid suffix.
+
+An oriented R2 starting left of R1 (`d < 0`) is staggered and is rejected
+unless `allow_stagger=true`. A right R1 overhang alone does not require this
+permission. When both reads overrun their opposite insert boundaries the
+output happens to be their intersection. Do not fall back to another offset
+merely to satisfy geometry or mismatch thresholds. This supersedes the initial
+2026-11-28 intersection-only containment policy, which discarded valid flanks.
 
 ## Evidence and candidate selection
 
@@ -48,7 +56,7 @@ biological thresholds. Evaluate the best in this order:
    that would fail mismatch/geometry limits. A sole candidate has no competitor.
 3. Maximum mismatch count and rate (`5` and `0.1`, both required). N against
    any base, including N, counts as a mismatch; the denominator is full overlap.
-4. Staggered/contained geometry permission.
+4. Permission for oriented R2 to extend left of R1.
 
 Defaults are conservative starting settings, not scientifically validated
 error controls. Highly repetitive reads often fail the score-gap check; this
@@ -86,7 +94,7 @@ score `-Inf` because no candidate was evaluated.
 | `:low_score` | Best candidate lacks the required evidence |
 | `:ambiguous` | Best candidate does not sufficiently outrank its competitor |
 | `:too_many_mismatches` | Best candidate fails count or rate limit |
-| `:staggered` | Best candidate needs clipping permission |
+| `:staggered` | Best candidate puts oriented R2's start left of R1 |
 
 Malformed records, invalid alphabet/quality, wrong mate labels, mismatched IDs
 or record counts abort the whole file run. Pairing uses first whitespace-delimited
