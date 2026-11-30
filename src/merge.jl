@@ -5,7 +5,7 @@ Single-pair outcome. `merged`, `reason`, `sequence`, `quality`, `overlap`,
 `mismatches`, `offset` and `score` describe the decision. Rejected pairs have
 `nothing` for sequence/quality; candidate diagnostics may still be populated.
 `offset` is the zero-based start of reverse-complemented R2 relative to R1.
-See `docs/METHOD.md` for rejection reasons and scoring.
+See `docs/src/method.md` for rejection reasons and scoring.
 """
 struct MergeResult
     merged::Bool
@@ -28,8 +28,8 @@ Merge an ungapped pair in original sequencer orientations, returning
 `MergeResult`. R2 is reverse-complemented internally with its quality order.
 ASCII A/C/G/T/N (case-insensitive) and explicit Phred encoding are required.
 Malformed input throws `ArgumentError`; ordinary non-merges return a reason.
-Empty valid reads return `:too_short`. Native experimental method: no VSEARCH
-parity or calibrated false-merge guarantee is claimed.
+Empty valid reads return `:too_short`. Native experimental method: no
+calibrated false-merge guarantee is claimed.
 """
 function merge_pair(sequence1::AbstractString, quality1::AbstractString,
                     sequence2::AbstractString, quality2::AbstractString;

@@ -7,7 +7,7 @@ the same inputs/options, quality consensus, compression, merged/unmerged
 outputs and thread counts. Confirm result agreement before interpreting time.
 
 Measure both fresh-process wall time (including startup/compilation) and warm
-steady-state throughput. Record Julia and VSEARCH versions, machine/CPU/RAM,
+steady-state throughput. Record Julia and comparison-tool versions, machine/CPU/RAM,
 storage, compression, input checksums, pair counts and read-length distribution.
 Use repeated runs and report medians and variation, not the best run alone.
 

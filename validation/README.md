@@ -1,5 +1,9 @@
 # Validation and external comparison
 
+PairedEndMerger implements its own method (see `docs/src/method.md`); no code
+from other mergers was copied or translated. VSEARCH is used here only as an
+independently developed executable whose outputs are compared with ours.
+
 Native-method tests and a reproducible synthetic evaluation were run on
 2026-11-28 (Windows, Julia 1.13.4, FASTX 2.2.0, CodecZlib 0.7.9).
 On 2026-11-29 this was extended with a pinned VSEARCH comparison on synthetic
@@ -59,9 +63,8 @@ repeats, Q0 reads and unrelated mates (seed 20261129). Set environment variable
 Append two input paths to compare existing paired FASTQ files instead. IDs must
 be identical and unique across mates in this comparison harness. The real-read
 check used `sam1F.fastq.gz` and `sam1R.fastq.gz` from the public
-[DADA2 extdata fixture](https://github.com/benjjneb/dada2/tree/b61fe2e90115be08e78a01a16af89fd21402ca42/inst/extdata),
-already available in the neighboring `dada2_julia/test/fixtures` directory.
-Those reads were not copied into this package or modified. Checksums:
+[DADA2 extdata fixture](https://github.com/benjjneb/dada2/tree/b61fe2e90115be08e78a01a16af89fd21402ca42/inst/extdata).
+They are not redistributed in this package and were used unmodified. Checksums:
 
 ```
 sam1F.fastq.gz f670b674d9a066314760a7ff0b3850264602b0050d19692438c3fe179efa6544
@@ -101,9 +104,9 @@ available for the public reads.
 
 ## Further validation
 
-Consult [VSEARCH](https://github.com/torognes/vsearch) and its
+For further comparisons, consult [VSEARCH](https://github.com/torognes/vsearch) and its
 [`--fastq_mergepairs` documentation](https://torognes.github.io/vsearch/dev/commands/vsearch-fastq_mergepairs.1.html)
-as the first external reference. The linked development manual can change;
+to map options. The linked development manual can change;
 archive the matching release documentation/version with each comparison.
 Do not infer compatibility from similarly named options or defaults.
 

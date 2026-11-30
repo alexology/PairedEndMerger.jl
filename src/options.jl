@@ -12,8 +12,8 @@ caps computed overlap qualities, not original non-overlap qualities.
 `phred_offset` is 33 or 64. A reverse-read overhang left of R1 is rejected
 unless `allow_stagger`. Output spans R1's start through oriented R2's end;
 read-through beyond these insert boundaries is clipped, preserving valid
-single-read flanks in contained pairs. Defaults are provisional, not a VSEARCH
-preset. See `docs/METHOD.md`.
+single-read flanks in contained pairs. Defaults are provisional and
+uncalibrated. See `docs/src/method.md`.
 """
 struct MergeOptions
     min_overlap::Int

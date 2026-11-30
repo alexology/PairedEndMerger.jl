@@ -1,9 +1,10 @@
-# Native ungapped merging method
+# Method
 
-Version 0.1.0-DEV, updated 2026-11-29. This is an experimental native
-method, not a translation of VSEARCH and not a compatibility preset. Defaults
-have not been calibrated for general amplicon use. No upstream source code
-has been copied. See [validation protocol](../validation/README.md).
+Version 0.1.0-DEV, updated 2026-11-30. This is an independent, experimental
+method designed and written for this package; it is not derived from the
+source code of any other merger. Defaults have not been calibrated for
+general amplicon use. See the [Validation](validation.md) page for tests and
+external comparisons.
 
 ## Input and geometry
 

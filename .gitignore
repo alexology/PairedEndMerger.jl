@@ -6,3 +6,4 @@
 *.cov
 *.mem
 *.log
+/docs/Manifest.toml

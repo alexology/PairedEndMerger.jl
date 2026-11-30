@@ -1,5 +1,8 @@
 # PairedEndMerger.jl
 
+[![CI](https://github.com/alexology/PairedEndMerger.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/alexology/PairedEndMerger.jl/actions/workflows/CI.yml)
+[![Docs](https://img.shields.io/badge/docs-dev-blue.svg)](https://alexology.github.io/PairedEndMerger.jl/dev/)
+
 Specialized paired-end read merging in native Julia for short-read amplicon
 and metabarcoding workflows.
 
@@ -16,34 +19,33 @@ overlap search, quality-aware evidence and posterior consensus. It rejects
 ambiguous overlaps, checks paired identifiers, and can save unmerged mates.
 Bounded batches support ordered parallel computation.
 
-Synthetic tests cover geometry, qualities, an independent overlap oracle,
-negative controls, file errors, output rollback and thread equivalence.
-Defaults are provisional. A pinned VSEARCH 2.32.0 comparison covers synthetic
-cases and 1,500 public paired reads: acceptance decisions agree, while an
-explicit equal-quality consensus policy differs. This establishes **neither
-complete VSEARCH parity nor a calibrated false-merge guarantee**. Indel alignment is unsupported.
-This merges raw reads; it does not denoise ASVs or concatenate disjoint reads.
+The method is original to this package: no code from other mergers has been
+copied or translated. Synthetic tests cover geometry, qualities, an
+independent overlap oracle, negative controls, file errors, output rollback
+and thread equivalence. Defaults are provisional. For comparison only, outputs
+were checked against an established merger (VSEARCH 2.32.0) on synthetic
+cases and 1,500 public paired reads; see [validation](validation/README.md).
+This is **not a calibrated false-merge guarantee**. Indel alignment is
+unsupported. This merges raw reads; it does not denoise ASVs or concatenate
+disjoint reads.
 
-See [method and API contracts](docs/METHOD.md), [implementation plan](docs/PLAN.md)
-and [validation protocol](validation/README.md).
+See the [documentation](https://alexology.github.io/PairedEndMerger.jl/dev/),
+the [method and API contracts](docs/src/method.md) and the
+[roadmap](docs/PLAN.md).
 
-## Local use
+## Installation
 
-Requires Julia 1.10 or later (currently verified on Windows with Julia 1.13.4).
-From the package folder, instantiate dependencies and run tests:
+Requires Julia 1.10 or later. The package is not registered; install it from
+GitHub:
 
 ```julia
 using Pkg
-Pkg.activate(".")
-Pkg.instantiate()
-Pkg.test()
+Pkg.add(url="https://github.com/alexology/PairedEndMerger.jl")
 ```
 
-Start Julia with `--threads=4` to use four workers. For direct tests:
+## Usage
 
-```sh
-julia --project=. --threads=4 --check-bounds=yes test/runtests.jl
-```
+Start Julia with `--threads=4` to use four workers.
 
 ```julia
 using PairedEndMerger
@@ -78,6 +80,8 @@ Publication requires filesystem hard links (tested on NTFS), and is not
 transactional across process crashes. `threads` cannot exceed Julia's worker
 thread count. The library closes streams and awaits workers on errors.
 
-Dependencies are FASTX 2 and CodecZlib 0.7. No public repository, license,
-release or registry entry has been configured. No upstream implementation
-has been copied or translated. Resolve licensing before distribution.
+Dependencies are FASTX 2 and CodecZlib 0.7.
+
+## License
+
+MIT; see [LICENSE](LICENSE).

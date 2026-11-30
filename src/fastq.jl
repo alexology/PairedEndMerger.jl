@@ -161,7 +161,9 @@ function merge_fastq(r1::AbstractString, r2::AbstractString, output::AbstractStr
                 if result.merged
                     accepted += 1
                     overlaps[result.overlap] = get(overlaps, result.overlap, 0) + 1
-                    record = FASTX.FASTQ.Record(FASTX.description(a), result.sequence, result.quality)
+                    # Accepted results always carry strings; assert for inference.
+                    record = FASTX.FASTQ.Record(FASTX.description(a), result.sequence::String,
+                                                result.quality::String)
                     write(writers[1], record)
                 else
                     reasons[result.reason] = get(reasons, result.reason, 0) + 1

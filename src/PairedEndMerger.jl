@@ -4,7 +4,7 @@
 Specialized paired-end read merging in Julia.
 
 Ungapped, quality-aware pair merging and bounded streaming FASTQ processing.
-See `docs/METHOD.md` for assumptions and `docs/PLAN.md` for validation status.
+See the Method page of the documentation (`docs/src/method.md`) for assumptions.
 """
 module PairedEndMerger
 

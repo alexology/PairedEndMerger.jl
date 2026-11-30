@@ -1,0 +1,9 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+PairedEndMerger = "2b39a457-79aa-4cd0-9af6-95ec3922e806"
+
+[compat]
+Documenter = "1"
+
+[sources]
+PairedEndMerger = {path = ".."}
